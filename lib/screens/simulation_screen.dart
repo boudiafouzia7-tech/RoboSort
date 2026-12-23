@@ -19,7 +19,35 @@ class _SimulationScreenState extends State<SimulationScreen> {
       ..showSnackBar(SnackBar(content: Text(texte)));
   }
 
-  void _trier(SortProvider sort, int demande) {
+    Future<void> _trier(SortProvider sort, int demande) async {
+    // 1. Vérifier les règles AVANT de demander confirmation
+    if (!sort.isRunning) return _message('La machine est arrêtée.');
+    final categorie = sort.selectedCategory;
+    if (categorie == null) return _message('Sélectionnez une catégorie.');
+
+    // 2. Confirmation si l'option est activée dans Réglages
+    if (sort.confirmationEnabled) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Confirmer le tri ?'),
+          content: Text('Voulez-vous trier un objet de catégorie « $categorie » ?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Annuler'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Trier'),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return; // Annuler : rien ne change
+    }
+
+    // 3. Le code d'origine, inchangé
     final erreur = sort.sort();
     if (erreur != null) return _message(erreur);
 
@@ -75,7 +103,7 @@ class _SimulationScreenState extends State<SimulationScreen> {
             onPressed: cat != null && fait >= demande
                 ? null
                 : () => _trier(sort, demande),
-            child: const Text('Ajouter un produit'),
+            child: const Text('Trie'),
           ),
           const SizedBox(height: 16),
           Text('Total trié : ${sort.total}'),
