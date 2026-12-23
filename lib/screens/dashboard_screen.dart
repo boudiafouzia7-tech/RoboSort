@@ -132,7 +132,7 @@ class _TotalCard extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w500,
-                    color: AppColors.accent),
+                    color: Color.fromARGB(255, 2, 15, 26)),
               ),
             ],
           ),
