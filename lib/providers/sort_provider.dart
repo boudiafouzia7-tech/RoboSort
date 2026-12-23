@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import '../models/sort_event.dart';
 
 class SortProvider extends ChangeNotifier {
-  static const categories = ['Plastique', 'Métal', 'Papier'];
+  static const categories = ['Plastique', 'Métal', 'Papier','inconnu'];
 
   bool _isRunning = false;
   String? _selectedCategory;
